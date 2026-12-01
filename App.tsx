@@ -1009,7 +1009,23 @@ const App = () => {
         </Statement>
 
         {/* ============ PROJECTS (staggered rows) ============ */}
-        <SectionWrapper id="projects" className="py-16 max-w-7xl mx-auto px-6">
+        {/*
+          The band that balances the page.
+
+          Laid out as a contact sheet the tonal rhythm was bottom-heavy:
+          the first eight screens were one unbroken dark run and the light
+          only started two thirds down, so the page alternated eventually
+          rather than alternating. Inverting the work puts light at roughly
+          a quarter, two thirds and four fifths of the scroll.
+
+          This section can take it because nothing in it is painted in
+          literal colours - the cards are .pane rather than .liquid so no
+          backdrop-filter is involved, and the architecture diagram is drawn
+          in token classes (fill-dark, stroke-brand/50), so it re-themes
+          itself rather than needing a second palette.
+        */}
+        <SectionWrapper id="projects" className="invert-band py-20">
+          <div className="max-w-7xl mx-auto px-6">
           <SectionHeading
             num="02"
             tier="pillar"
@@ -1085,7 +1101,7 @@ const App = () => {
                     </h3>
                     <p className="text-gray-400 leading-relaxed mb-4 max-w-2xl">{project.description}</p>
 
-                    <p className="text-sm text-gray-300 leading-relaxed mb-5 max-w-2xl border-l-2 border-accent pl-4">
+                    <p className="text-sm text-gray-300 leading-relaxed mb-5 max-w-2xl border-l-2 border-accent-ink pl-4">
                       {project.impact}
                     </p>
 
@@ -1101,7 +1117,11 @@ const App = () => {
                     <div className="flex flex-wrap items-center gap-6">
                       <button
                         onClick={() => setSelectedProject(project)}
-                        className="inline-flex items-center gap-2 py-2 -my-2 text-accent text-sm font-bold hover:gap-3.5 transition-all"
+                        /* accent-ink, not accent: the ink tokens are the ones
+                           defined to stay readable in both polarities. Plain
+                           accent is a pale blue, which is right as a fill on
+                           dark and invisible as text on a band's white card. */
+                        className="inline-flex items-center gap-2 py-2 -my-2 text-accent-ink text-sm font-bold hover:gap-3.5 transition-all"
                       >
                         Read the case study <ArrowRight size={15} />
                       </button>
@@ -1135,6 +1155,7 @@ const App = () => {
               <ArrowUpRight size={15} className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
             </a>
           </div>
+          </div>
         </SectionWrapper>
 
         {/* ============ RESEARCH ============ */}
@@ -1165,7 +1186,7 @@ const App = () => {
                   </h3>
 
                   <div className="grid sm:grid-cols-3 gap-6">
-                    <div className="border-l-2 border-accent pl-4">
+                    <div className="border-l-2 border-accent-ink pl-4">
                       <p className="text-[10px] font-mono text-accent-ink mb-2">// the question</p>
                       <p className="text-[13.5px] text-gray-300 leading-relaxed">{RESEARCH.question}</p>
                     </div>
@@ -1196,7 +1217,11 @@ const App = () => {
                         the same as anywhere else; the methods have no logo and
                         BrandIcon renders nothing for them. */}
                     {RESEARCH.methods.map(m => (
-                      <span key={m} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand/10 border border-brand/25 text-accent-ink text-[11px] font-mono">
+                      /* bg-surface, not bg-brand/10: a ground that is 90%
+                         transparent lets the starfield through, and an 11px
+                         label over the brightest star measured 4.18. An
+                         opaque surface gives the blue something to sit on. */
+                      <span key={m} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-brand/25 text-accent-ink text-[11px] font-mono">
                         <BrandIcon name={m} size={12} />
                         {m}
                       </span>

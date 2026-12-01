@@ -103,7 +103,9 @@ const CoreIdeaDiagram = () => {
                 fill="rgba(168,216,255,0.55)" stroke="rgba(168,216,255,0.8)" strokeWidth="0.75" />
           <text x={149.5} y={74} fill="#8f9aaa" textAnchor="middle" {...LABEL}>score</text>
         </svg>
-        <p className="text-[12px] text-gray-400 mt-3 leading-relaxed">
+        {/* gray-300: this caption sits on a 10%-opaque accent ground, so the
+            starfield shows through it and the brightest star took it to 4.36. */}
+        <p className="text-[12px] text-gray-300 mt-3 leading-relaxed">
           The network learns the interaction function itself &mdash; free to model relationships a dot
           product cannot express.
         </p>
